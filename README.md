@@ -9,7 +9,8 @@
 ## Paste this into your AI chat
 
 ```text
-Use https://github.com/OpenmartAI/mcp to install OpenMart, then help me sign in.
+Use https://github.com/OpenmartAI/mcp
+to install OpenMart, then help me sign in.
 ```
 
 With OpenMart MCP, you can find local businesses, research companies, and look up contact details for decision-makers.
