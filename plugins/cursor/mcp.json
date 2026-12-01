@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "openmart": {
+      "url": "https://api.openmart.ai/mcp",
+      "auth": {
+        "CLIENT_ID": "1148891f-41ef-49ff-82e0-10f538c83206",
+        "scopes": [
+          "openid"
+        ]
+      }
+    }
+  }
+}
