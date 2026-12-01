@@ -1,4 +1,4 @@
-"""Install OpenMart in the current user's local Cursor plugin folder."""
+"""Install Openmart in the current user's local Cursor plugin folder."""
 
 import argparse
 from pathlib import Path

@@ -1,12 +1,12 @@
 {
   "name": "openmart",
-  "description": "OpenMart business discovery and contact research.",
-  "owner": { "name": "OpenMart" },
+  "description": "Openmart business discovery and contact research.",
+  "owner": { "name": "Openmart" },
   "plugins": [
     {
       "name": "openmart",
       "source": "./plugins/claude",
-      "description": "Find businesses and contacts with OpenMart."
+      "description": "Find businesses and contacts with Openmart."
     }
   ]
 }

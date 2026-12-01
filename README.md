@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="plugins/claude/assets/icon.png" alt="OpenMart logo" width="72" height="72">
+  <img src="plugins/claude/assets/icon.png" alt="Openmart logo" width="72" height="72">
 </p>
 
-<h1 align="center">OpenMart MCP</h1>
+<h1 align="center">Openmart MCP</h1>
 
-<p align="center">Connect OpenMart to ChatGPT, Codex, Claude, Claude Code, or Cursor with one prompt.</p>
+<p align="center">Connect Openmart to ChatGPT, Codex, Claude, Claude Code, or Cursor with one prompt.</p>
 
 ## Paste this into your AI chat
 
 ```text
 Use https://github.com/OpenmartAI/mcp
-to install OpenMart, then help me sign in.
+to install Openmart, then help me sign in.
 ```
 
-With OpenMart MCP, you can find local businesses, research companies, and look up contact details for decision-makers.
+With Openmart MCP, you can find local businesses, research companies, and look up contact details for decision-makers.
 
 <details>
 <summary><h2>Setup by platform</h2></summary>
 
-Use the app running this chat. If the app is unclear, ask which one to use. After setup, or if OpenMart is already installed, [sign in and verify your team](#sign-in-and-verify-your-team).
+Use the app running this chat. If the app is unclear, ask which one to use. After setup, or if Openmart is already installed, [sign in and verify your team](#sign-in-and-verify-your-team).
 
 ### ChatGPT
 
@@ -64,7 +64,7 @@ Reload Cursor. Open **Customize**, select **Openmart**, and connect its MCP serv
 
 ### Sign in and verify your team
 
-Let the user sign in to OpenMart in their browser, select a team, and approve access. If authorization is pending, say so and point to the connection screen. Back in the same chat, call `get_account_status` and show the returned team ID for confirmation. This check uses no search or enrichment credits.
+Let the user sign in to Openmart in their browser, select a team, and approve access. If authorization is pending, say so and point to the connection screen. Back in the same chat, call `get_account_status` and show the returned team ID for confirmation. This check uses no search or enrichment credits.
 
 ### Package sources and builds
 

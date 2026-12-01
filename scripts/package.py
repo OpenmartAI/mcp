@@ -1,4 +1,4 @@
-"""Assemble a standalone OpenMart plugin in a local directory."""
+"""Assemble a standalone Openmart plugin in a local directory."""
 
 import argparse
 import filecmp
