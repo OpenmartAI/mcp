@@ -33,7 +33,10 @@ class PackageTests(unittest.TestCase):
                             name = original.relative_to(shared)
                             self.assertEqual((package / name).read_bytes(), original.read_bytes())
                             expected.add(name.as_posix())
-                self.assertTrue((package / "skills/onboard/SKILL.md").is_file())
+                required_skills = {"onboard", "find-businesses", "research-companies",
+                                   "enrich-contacts", "manage-exclusions"}
+                packaged_skills = {p.parent.name for p in (package / "skills").glob("*/SKILL.md")}
+                self.assertTrue(required_skills <= packaged_skills, required_skills - packaged_skills)
                 self.assertTrue((package / "assets/icon.png").is_file())
                 paths = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
                 self.assertEqual(paths, expected)
@@ -42,12 +45,14 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual(server["url"], "https://api.openmart.ai/mcp")
                 servers[platform] = server
 
-        clients = {
-            servers["claude"]["oauth"]["clientId"],
-            servers["cursor"]["auth"]["CLIENT_ID"],
-            servers["openai"]["extensions"]["com.openai"]["auth"]["client"]["clientId"],
-        }
-        self.assertEqual(len(clients), 3)
+        # Each public client is registered for its host's redirect URI.
+        self.assertEqual(servers["claude"]["oauth"], {
+            "clientId": "561fa9ea-003f-49cf-83e2-cd1210013edf",
+            "callbackPort": 48317,
+        })
+        self.assertEqual(servers["cursor"]["auth"]["CLIENT_ID"], "1148891f-41ef-49ff-82e0-10f538c83206")
+        openai = servers["openai"]["extensions"]["com.openai"]["auth"]["client"]
+        self.assertEqual(openai["clientId"], "ed532250-a363-4767-862f-4c2a383c4252")
 
     def test_concurrent_and_repeated_install(self):
         destination = self.folder / "openmart"
