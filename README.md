@@ -57,7 +57,7 @@ In Claude Code, run `/reload-plugins` if needed. Open `/mcp`, select the Openmar
 Clone or download this repository, then run the local installer from its root.
 
 ```sh
-python3 install_cursor.py
+python3 plugins/cursor/install.py
 ```
 
 Reload Cursor. Open **Customize**, select **Openmart**, and connect its MCP server. If your organization blocks local plugins, ask your administrator to enable them.
