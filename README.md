@@ -30,17 +30,19 @@ Offer the **Openmart** install card or select **Openmart** under **Plugins**. In
 
 ### Claude web
 
-Open [Customize → Connectors](https://claude.ai/customize/connectors). Select the existing Openmart connector or add a custom web connector with these settings:
+Call `get_account_status` if available in this chat. If it returns a team ID, show it and finish. Reuse Openmart in **Your plugins** if present. Select **Connect** if it needs sign-in, or enable it in this chat if already connected.
 
-| Setting | Value |
-| --- | --- |
-| Name | Openmart |
-| Server URL | `https://api.openmart.ai/mcp` |
-| OAuth client | Use your own OAuth client |
-| Client ID | `7d28261b-ea60-420a-8ef0-6bb33548a109` |
-| Client secret | Leave blank |
+For a new connector, use [Add Openmart to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Openmart&connectorUrl=https%3A%2F%2Fapi.openmart.ai%2Fmcp). If a workspace owner must add it, use the [owner setup link](https://claude.ai/admin-settings/connectors?modal=add-custom-connector&connectorName=Openmart&connectorUrl=https%3A%2F%2Fapi.openmart.ai%2Fmcp). Both links request a form prefilled with `Openmart` and `https://api.openmart.ai/mcp`.
 
-Choose **Connect**, then enable Openmart in the chat. In managed workspaces, an administrator may need to add the connector first.
+Choose **Use your own OAuth client**, enter the client ID below, and leave the secret blank. If your tools can edit the user's signed-in Claude settings, fill this in for them. Otherwise, send just the applicable link and these OAuth details.
+
+```text
+7d28261b-ea60-420a-8ef0-6bb33548a109
+```
+
+The user confirms **Add** and selects **Connect** to sign in. Once Openmart is enabled in this chat, [verify the team](#sign-in-and-verify-your-team).
+
+If the link opens **Plugins** without a form, check **Your plugins**. If Openmart is missing, use **Add → Add custom connector** with the values above. If adding is disabled, report the restriction.
 
 ### Claude Code
 
