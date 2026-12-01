@@ -15,26 +15,20 @@ to install OpenMart, then help me sign in.
 
 With OpenMart MCP, you can find local businesses, research companies, and look up contact details for decision-makers.
 
-## Setup by platform
-
-Use the app running the current chat. If the app is unclear, ask which one to use. If Openmart is already installed, continue to the sign-in check below.
-
 <details>
-<summary><strong>ChatGPT</strong></summary>
+<summary><h2>Setup by platform</h2></summary>
+
+Use the app running this chat. If the app is unclear, ask which one to use. After setup, or if OpenMart is already installed, [sign in and verify your team](#sign-in-and-verify-your-team).
+
+### ChatGPT
 
 Open [Openmart in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6accab1e67648191a3b49c791f7e117e). Choose **Install** or **Connect**, then return to the original chat.
 
-</details>
-
-<details>
-<summary><strong>Codex</strong></summary>
+### Codex
 
 Offer the **Openmart** install card or select **Openmart** under **Plugins**. In Codex CLI, use `codex plugin add openmart@openai-curated-remote`. Continue sign-in in Codex.
 
-</details>
-
-<details>
-<summary><strong>Claude web</strong></summary>
+### Claude web
 
 Open [Customize → Connectors](https://claude.ai/customize/connectors). Select the existing Openmart connector or add a custom web connector with these settings:
 
@@ -48,10 +42,7 @@ Open [Customize → Connectors](https://claude.ai/customize/connectors). Select 
 
 Choose **Connect**, then enable Openmart in the chat. In managed workspaces, an administrator may need to add the connector first.
 
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
+### Claude Code
 
 Install the plugin locally from this repository:
 
@@ -61,10 +52,7 @@ claude plugin install openmart --marketplace OpenmartAI/mcp
 
 In Claude Code, run `/reload-plugins` if needed. Open `/mcp`, select the Openmart server, and authenticate in the browser.
 
-</details>
-
-<details>
-<summary><strong>Cursor</strong></summary>
+### Cursor
 
 Clone or download this repository, then run the local installer from its root.
 
@@ -74,17 +62,11 @@ python3 install_cursor.py
 
 Reload Cursor. Open **Customize**, select **Openmart**, and connect its MCP server. If your organization blocks local plugins, ask your administrator to enable them.
 
-</details>
-
-<details>
-<summary><strong>Sign in and verify your team</strong></summary>
+### Sign in and verify your team
 
 Let the user sign in to OpenMart in their browser, select a team, and approve access. If authorization is pending, say so and point to the connection screen. Back in the same chat, call `get_account_status` and show the returned team ID for confirmation. This check uses no search or enrichment credits.
 
-</details>
-
-<details>
-<summary><strong>Package sources and builds</strong></summary>
+### Package sources and builds
 
 The [Claude Code plugin](plugins/claude) holds the shared skills and icon. The [OpenAI](plugins/openai) and [Cursor](plugins/cursor) folders hold their platform-specific manifests and connection settings. To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`.
 
@@ -92,4 +74,4 @@ The OpenAI files follow directory release 0.2.5. The other packages are based on
 
 </details>
 
-[Privacy](https://www.openmart.com/privacy-policy) · [Terms](https://www.openmart.com/terms-of-use)
+[Markdown source](README.md?raw=true) · [Privacy](https://www.openmart.com/privacy-policy) · [Terms](https://www.openmart.com/terms-of-use)
