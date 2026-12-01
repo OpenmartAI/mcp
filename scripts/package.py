@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGINS = ROOT / "plugins"
-SHARED_DIRS = (ROOT / "skills", ROOT / "assets")
+SHARED = ROOT / "shared"
 IGNORE = shutil.ignore_patterns(".DS_Store", "__pycache__", "*.pyc")
-MANIFESTS = {
+PLATFORM_FILES = {
     "claude": (".claude-plugin/plugin.json", ".mcp.json"),
     "cursor": (".cursor-plugin/plugin.json", "mcp.json"),
     "openai": ("plugin.json", ".app.json", "mcp.json"),
@@ -19,13 +19,13 @@ MANIFESTS = {
 
 
 def assemble(platform, staged):
-    plugin_root = ROOT if platform == "claude" else PLUGINS / platform
-    for name in MANIFESTS[platform]:
+    plugin_root = PLUGINS / platform
+    for name in PLATFORM_FILES[platform]:
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(plugin_root / name, target)
-    for folder in SHARED_DIRS:
-        shutil.copytree(folder, staged / folder.name, ignore=IGNORE)
+    for name in ("skills", "assets"):
+        shutil.copytree(SHARED / name, staged / name, ignore=IGNORE)
     shutil.copyfile(ROOT / "LICENSE", staged / "LICENSE")
 
 
@@ -45,8 +45,8 @@ def identical(source, existing):
 
 def build(platform, destination):
     parent = destination.parent.resolve()
-    if any(parent == folder or folder in parent.parents for folder in (PLUGINS, *SHARED_DIRS)):
-        raise OSError("Choose a destination outside plugins/, skills/, and assets/.")
+    if any(parent == folder or folder in parent.parents for folder in (PLUGINS, SHARED)):
+        raise OSError("Choose a destination outside plugins/ and shared/.")
     parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=parent, prefix=".openmart-") as temp:
         staged = Path(temp) / "plugin"
@@ -78,7 +78,7 @@ def write_package(platform, destination):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("platform", choices=MANIFESTS)
+    parser.add_argument("platform", choices=PLATFORM_FILES)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     write_package(args.platform, args.destination.expanduser())

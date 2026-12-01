@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="Openmart logo" width="72" height="72">
+  <img src="shared/assets/icon.png" alt="Openmart logo" width="72" height="72">
 </p>
 
 <h1 align="center">Openmart MCP</h1>
@@ -44,7 +44,7 @@ Choose **Connect**, then enable Openmart in the chat. In managed workspaces, an 
 
 ### Claude Code
 
-Install the plugin locally from this repository:
+Install the plugin from this repository.
 
 ```sh
 claude plugin install openmart --marketplace OpenmartAI/mcp
@@ -68,9 +68,9 @@ Let the user sign in to Openmart in their browser, select a team, and approve ac
 
 ### Package sources and builds
 
-All three plugins share the [skills](skills) and [icon](assets/icon.png) at the repository root. Claude Code loads them directly. The packager copies them into the [Cursor](plugins/cursor) and [OpenAI](plugins/openai) packages under `skills/` and `assets/`.
+Every plugin includes the [shared skills and assets](shared). Each platform owns its manifest and MCP settings in [Claude Code](plugins/claude), [Cursor](plugins/cursor), or [OpenAI](plugins/openai).
 
-To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`.
+To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`. After editing the Claude configuration or the root license, run `python3 scripts/refresh_marketplace.py` to refresh the files for direct Claude Code installs.
 
 The OpenAI files follow directory release 0.2.5. The other packages are based on [Openmart for Claude](https://github.com/OpenmartAI/openmart-claude-plugin/tree/351dafd6c43a6772ed9a726772d576fc3554b6f8) and [Openmart for Cursor](https://github.com/OpenmartAI/openmart-cursor-plugin/tree/58c5664fc55d98d1b94338bd79b1f43e88cc4e15).
 
