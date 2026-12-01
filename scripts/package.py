@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGINS = ROOT / "plugins"
+SHARED_DIRS = (ROOT / "skills", ROOT / "assets")
 IGNORE = shutil.ignore_patterns(".DS_Store", "__pycache__", "*.pyc")
 MANIFESTS = {
     "claude": (".claude-plugin/plugin.json", ".mcp.json"),
@@ -18,16 +19,13 @@ MANIFESTS = {
 
 
 def assemble(platform, staged):
+    plugin_root = ROOT if platform == "claude" else PLUGINS / platform
     for name in MANIFESTS[platform]:
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(PLUGINS / platform / name, target)
-    for folder in ("skills", "assets"):
-        shutil.copytree(
-            PLUGINS / "claude" / folder,
-            staged / folder,
-            ignore=IGNORE,
-        )
+        shutil.copyfile(plugin_root / name, target)
+    for folder in SHARED_DIRS:
+        shutil.copytree(folder, staged / folder.name, ignore=IGNORE)
     shutil.copyfile(ROOT / "LICENSE", staged / "LICENSE")
 
 
@@ -47,8 +45,8 @@ def identical(source, existing):
 
 def build(platform, destination):
     parent = destination.parent.resolve()
-    if parent == PLUGINS or PLUGINS in parent.parents:
-        raise OSError("Choose a destination outside plugins/.")
+    if any(parent == folder or folder in parent.parents for folder in (PLUGINS, *SHARED_DIRS)):
+        raise OSError("Choose a destination outside plugins/, skills/, and assets/.")
     parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=parent, prefix=".openmart-") as temp:
         staged = Path(temp) / "plugin"

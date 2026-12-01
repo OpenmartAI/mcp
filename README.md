@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugins/claude/assets/icon.png" alt="Openmart logo" width="72" height="72">
+  <img src="assets/icon.png" alt="Openmart logo" width="72" height="72">
 </p>
 
 <h1 align="center">Openmart MCP</h1>
@@ -68,7 +68,9 @@ Let the user sign in to Openmart in their browser, select a team, and approve ac
 
 ### Package sources and builds
 
-The [Claude Code plugin](plugins/claude) holds the shared skills and icon. The [OpenAI](plugins/openai) and [Cursor](plugins/cursor) folders hold their platform-specific manifests and connection settings. To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`.
+All three plugins share the [skills](skills) and [icon](assets/icon.png) at the repository root. Claude Code loads them directly. The packager copies them into the [Cursor](plugins/cursor) and [OpenAI](plugins/openai) packages under `skills/` and `assets/`.
+
+To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`.
 
 The OpenAI files follow directory release 0.2.5. The other packages are based on [Openmart for Claude](https://github.com/OpenmartAI/openmart-claude-plugin/tree/351dafd6c43a6772ed9a726772d576fc3554b6f8) and [Openmart for Cursor](https://github.com/OpenmartAI/openmart-cursor-plugin/tree/58c5664fc55d98d1b94338bd79b1f43e88cc4e15).
 

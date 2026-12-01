@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.package import PLUGINS, build
+from scripts.package import ROOT, build
 
 
 class PackageTests(unittest.TestCase):
@@ -26,11 +26,10 @@ class PackageTests(unittest.TestCase):
                 package = self.folder / platform
                 build(platform, package)
                 expected = {manifest, config, *extra, "LICENSE"}
-                shared = PLUGINS / "claude"
                 for folder in ("skills", "assets"):
-                    for original in (shared / folder).rglob("*"):
+                    for original in (ROOT / folder).rglob("*"):
                         if original.is_file() and not original.name.startswith("."):
-                            name = original.relative_to(shared)
+                            name = original.relative_to(ROOT)
                             self.assertEqual((package / name).read_bytes(), original.read_bytes())
                             expected.add(name.as_posix())
                 required_skills = {"onboard", "find-businesses", "research-companies",
@@ -40,7 +39,10 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue((package / "assets/icon.png").is_file())
                 paths = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
                 self.assertEqual(paths, expected)
-                self.assertEqual(json.loads((package / manifest).read_text())["name"], "openmart")
+                metadata = json.loads((package / manifest).read_text())
+                self.assertEqual(metadata["name"], "openmart")
+                if platform == "cursor":
+                    self.assertEqual(package / metadata["skills"], package / "skills")
                 server = json.loads((package / config).read_text())["mcpServers"]["openmart"]
                 self.assertEqual(server["url"], "https://api.openmart.ai/mcp")
                 servers[platform] = server
@@ -53,6 +55,14 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(servers["cursor"]["auth"]["CLIENT_ID"], "1148891f-41ef-49ff-82e0-10f538c83206")
         openai = servers["openai"]["extensions"]["com.openai"]["auth"]["client"]
         self.assertEqual(openai["clientId"], "ed532250-a363-4767-862f-4c2a383c4252")
+
+    def test_claude_marketplace_source(self):
+        marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
+        plugins = {entry["name"]: entry for entry in marketplace["plugins"]}
+        source = ROOT / plugins["openmart"]["source"]
+        self.assertTrue((source / "skills").samefile(ROOT / "skills"))
+        for path in (".claude-plugin/plugin.json", ".mcp.json"):
+            self.assertTrue((source / path).is_file(), path)
 
     def test_concurrent_and_repeated_install(self):
         destination = self.folder / "openmart"

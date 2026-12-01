@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "openmart",
-      "source": "./plugins/claude",
+      "source": "./",
       "description": "Find businesses and contacts with Openmart."
     }
   ]
