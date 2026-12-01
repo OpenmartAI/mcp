@@ -1,0 +1,75 @@
+import json
+import tempfile
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts.package import PLUGINS, build
+
+
+class PackageTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+
+    def test_host_configs_and_shared_files(self):
+        manifests = {
+            "claude": (".claude-plugin/plugin.json", ".mcp.json"),
+            "cursor": (".cursor-plugin/plugin.json", "mcp.json"),
+            "openai": ("plugin.json", "mcp.json", ".app.json"),
+        }
+        servers = {}
+        for platform, (manifest, config, *extra) in manifests.items():
+            with self.subTest(platform=platform):
+                package = self.folder / platform
+                build(platform, package)
+                expected = {manifest, config, *extra, "LICENSE"}
+                shared = PLUGINS / "claude"
+                for folder in ("skills", "assets"):
+                    for original in (shared / folder).rglob("*"):
+                        if original.is_file() and not original.name.startswith("."):
+                            name = original.relative_to(shared)
+                            self.assertEqual((package / name).read_bytes(), original.read_bytes())
+                            expected.add(name.as_posix())
+                self.assertTrue((package / "skills/onboard/SKILL.md").is_file())
+                self.assertTrue((package / "assets/icon.png").is_file())
+                paths = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
+                self.assertEqual(paths, expected)
+                self.assertEqual(json.loads((package / manifest).read_text())["name"], "openmart")
+                server = json.loads((package / config).read_text())["mcpServers"]["openmart"]
+                self.assertEqual(server["url"], "https://api.openmart.ai/mcp")
+                servers[platform] = server
+
+        clients = {
+            servers["claude"]["oauth"]["clientId"],
+            servers["cursor"]["auth"]["CLIENT_ID"],
+            servers["openai"]["extensions"]["com.openai"]["auth"]["client"]["clientId"],
+        }
+        self.assertEqual(len(clients), 3)
+
+    def test_concurrent_and_repeated_install(self):
+        destination = self.folder / "openmart"
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            attempts = [workers.submit(build, "cursor", destination) for _ in range(2)]
+            self.assertCountEqual([task.result() for task in attempts], ["Created", "Already present"])
+        (destination / ".DS_Store").touch()
+        self.assertEqual(build("cursor", destination), "Already present")
+
+    def test_existing_files_are_preserved(self):
+        destination = self.folder / "openmart"
+        build("cursor", destination)
+        config = destination / "mcp.json"
+        config.write_text('{"custom": true}')
+        with self.assertRaises(FileExistsError):
+            build("cursor", destination)
+        self.assertEqual(config.read_text(), '{"custom": true}')
+
+    def test_interrupted_copy_can_be_retried(self):
+        destination = self.folder / "openmart"
+        with patch("scripts.package.shutil.copytree", side_effect=OSError("copy interrupted")):
+            with self.assertRaises(OSError):
+                build("cursor", destination)
+        self.assertEqual(list(self.folder.iterdir()), [])
+        self.assertEqual(build("cursor", destination), "Created")

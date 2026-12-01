@@ -1,0 +1,8 @@
+{
+  "apps": {
+    "openmart": {
+      "id": "asdk_app_6accab1e67648191a3b49c791f7e117e",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openmart",
+  "version": "0.2.5",
+  "description": "Find businesses, research companies and discover decision-maker contacts with Openmart.",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/onboard/SKILL.md",
+      "interface": {
+        "displayName": "Openmart",
+        "shortDescription": "Find businesses and contacts",
+        "longDescription": "Search business locations and companies, select prospects, and find decision-maker contacts. Track enrichment jobs and review saved results. Requires an Openmart account. Searches and enrichment may use your team’s Openmart credits. File downloads depend on client support.",
+        "developerName": "Openmart",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.openmart.com",
+        "privacyPolicyURL": "https://www.openmart.com/privacy-policy",
+        "brandColor": "#0A1C50",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "Find 10 independent coffee shops in Austin.",
+          "Find one owner email for the businesses I selected.",
+          "Show the status and results of my last Openmart task."
+        ],
+        "supportURL": "https://github.com/OpenmartAI/mcp/issues",
+        "termsOfServiceURL": "https://www.openmart.com/terms-of-use"
+      },
+      "publication": {
+        "release_notes": "Initial production OAuth plugin candidate: business discovery, company research, asynchronous contact enrichment, saved results and contact exclusions. Downloads are available only when supported by the host."
+      },
+      "apps": "./.app.json"
+    }
+  }
+}
