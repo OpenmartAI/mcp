@@ -1,4 +1,4 @@
-"""Install Openmart in the current user's local Cursor plugin folder."""
+"""Install the Openmart plugin locally for Grok Build(Cursor)."""
 
 import argparse
 import subprocess

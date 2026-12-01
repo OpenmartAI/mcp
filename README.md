@@ -4,7 +4,7 @@
 
 <h1 align="center">Openmart MCP</h1>
 
-<p align="center">Connect Openmart to ChatGPT, Codex, Claude, Claude Code, or Cursor with one prompt.</p>
+<p align="center">Connect Openmart to ChatGPT, Codex, Claude, Claude Code, or Grok Build(Cursor) with one prompt.</p>
 
 ## Paste this into your AI chat
 
@@ -54,15 +54,19 @@ claude plugin install openmart --marketplace OpenmartAI/mcp
 
 In Claude Code, run `/reload-plugins` if needed. Open `/mcp`, select the Openmart server, and authenticate in the browser.
 
-### Cursor
+<a id="cursor"></a>
 
-Clone or download this repository, then run the local installer from its root.
+### Grok Build(Cursor)
+
+Check **Customize** for Openmart first. Reuse the installed plugin, or add it from **Browse Marketplace** if your personal or team marketplace lists it.
+
+If Openmart is unavailable there, clone this repository and run the local installer from its root.
 
 ```sh
 python3 plugins/cursor/install.py
 ```
 
-Reload Cursor. Open **Customize**, select **Openmart**, and connect its MCP server. If your organization blocks local plugins, ask your administrator to enable them.
+Reload Grok Build after a local install. Under **Customize → MCPs**, select **Sign In** for `openmart` if needed, then [verify your team](#sign-in-and-verify-your-team). If your organization blocks local imports, ask your administrator for access.
 
 ### Sign in and verify your team
 
@@ -70,7 +74,7 @@ Let the user sign in to Openmart in their browser, select a team, and approve ac
 
 ### Package sources and builds
 
-Every plugin includes the [shared skills and assets](shared). Each platform owns its manifest and MCP settings in [Claude Code](plugins/claude), [Cursor](plugins/cursor), or [OpenAI](plugins/openai).
+Every plugin includes the [shared skills and assets](shared). Each platform owns its manifest and MCP settings in [Claude Code](plugins/claude), [Grok Build(Cursor)](plugins/cursor), or [OpenAI](plugins/openai).
 
 To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`. After editing the Claude configuration or the root license, run `python3 scripts/refresh_marketplace.py` to refresh the files for direct Claude Code installs.
 
