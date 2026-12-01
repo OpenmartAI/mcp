@@ -70,14 +70,17 @@ def build(platform, destination):
         )
 
 
+def write_package(platform, destination):
+    try:
+        result = build(platform, destination)
+    except OSError as error:
+        raise SystemExit(str(error)) from error
+    print(f"{result}: {destination}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("platform", choices=MANIFESTS)
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
-    destination = args.destination.expanduser()
-    try:
-        result = build(args.platform, destination)
-    except OSError as error:
-        parser.exit(1, f"{error}\n")
-    print(f"{result}: {destination}")
+    write_package(args.platform, args.destination.expanduser())
