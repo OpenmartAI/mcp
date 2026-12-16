@@ -82,4 +82,12 @@ The OpenAI files follow directory release 0.2.5. The other packages are based on
 
 </details>
 
+## Data sources, legal basis and opt-out
+
+Openmart returns the name, job title, work email and work phone of people at businesses.
+
+- **Sources:** publicly available sources, such as business websites, public business listings and directories, and public professional profiles, plus licensed third-party data providers.
+- **Legal basis:** legitimate interests (GDPR and UK GDPR Art. 6(1)(f)): enabling businesses to find and contact other businesses. We limit the data to professional information, and anyone can opt out at any time. In the US, we handle this data in line with applicable state privacy laws.
+- **Opt-out and removal:** if you are listed and want your data removed, submit a request at https://app.termly.io/dsar/ffb30ea3-4527-42fe-8961-da59d6ade1ba or email privacy@openmart.ai. We remove your data and keep it out of future results.
+
 [Markdown source](README.md?raw=true) · [Privacy](https://www.openmart.com/privacy-policy) · [Terms](https://www.openmart.com/terms-of-use)
