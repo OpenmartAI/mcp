@@ -95,7 +95,15 @@ Connect Openmart under **Settings → Connectors** if it is listed. Otherwise cr
 
 ### Perplexity
 
-Send the user to **Plugins** in the sidebar, or to [perplexity.ai/plugins](https://www.perplexity.ai/plugins). They choose **Add custom → Add MCP connector → Remote**, enter the name `Openmart` and the MCP server URL, tick the acknowledgement, and select **Add as plugin**. They then select **Connect** to sign in. In an organization, an administrator must first allow members to add custom connectors.
+Send the user to **Plugins** in the sidebar, or to [perplexity.ai/plugins](https://www.perplexity.ai/plugins). They choose **Add custom → Import plugin or skill from GitHub**, paste the folder URL below, and select **Import**. On the `openmart` plugin page they select **Connect** to sign in. This works on the Free plan too.
+
+```text
+https://github.com/OpenmartAI/mcp/tree/main/plugins/perplexity
+```
+
+The Free plan does not offer **Add MCP connector**. Where **Add custom** shows it, the user can instead choose **Add MCP connector → Remote**, enter the name `Openmart` and the MCP server URL, tick the acknowledgement, and select **Add as plugin**, then **Connect**. In an organization, an administrator must first allow members to add custom connectors.
+
+Perplexity calls Openmart in **Computer** sessions only, not in **Search**. Have the user switch the composer to **Computer** before you [verify the team](#sign-in-and-verify-your-team).
 
 ### Other apps
 
@@ -108,6 +116,8 @@ Let the user sign in to Openmart in their browser, select a team, and approve ac
 ### Package sources and builds
 
 Every plugin includes the [shared skills and assets](shared). Each platform owns its manifest and MCP settings in [Claude Code](plugins/claude), [Grok Build(Cursor)](plugins/cursor), or [OpenAI](plugins/openai).
+
+Perplexity imports [plugins/perplexity](plugins/perplexity) from GitHub as it is, so that folder is the whole plugin: a manifest and the MCP settings, without the shared skills. Keep the `$schema` in its `mcp.json` at Agent Plugins 1.0.0. With 1.1.0 the import still succeeds, but Perplexity adds no connector and shows no warning.
 
 To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`. After editing the Claude configuration or the root license, run `python3 scripts/refresh_marketplace.py` to refresh the files for direct Claude Code installs.
 
