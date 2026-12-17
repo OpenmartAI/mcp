@@ -117,7 +117,10 @@ Let the user sign in to Openmart in their browser, select a team, and approve ac
 
 Every plugin includes the [shared skills and assets](shared). Each platform owns its manifest and MCP settings in [Claude Code](plugins/claude), [Grok Build(Cursor)](plugins/cursor), or [OpenAI](plugins/openai).
 
-Perplexity imports [plugins/perplexity](plugins/perplexity) from GitHub as it is, so that folder is the whole plugin: a manifest and the MCP settings, without the shared skills. Keep the `$schema` in its `mcp.json` at Agent Plugins 1.0.0. With 1.1.0 the import still succeeds, but Perplexity adds no connector and shows no warning.
+Perplexity imports [plugins/perplexity](plugins/perplexity) from GitHub as it is, so that folder is the whole plugin: a manifest and the MCP settings, without the shared skills. Perplexity does not follow a symlink to them.
+
+- Keep `name` in lowercase. Perplexity rejects `Openmart`, and it reads no display name from the files, so it lists the plugin as `openmart`.
+- Keep the `$schema` in `mcp.json` at Agent Plugins 1.0.0. With 1.1.0 the import still succeeds, but Perplexity adds no connector and shows no warning.
 
 To export a standalone package, run `python3 scripts/package.py <openai|claude|cursor> <new-directory>`. After editing the Claude configuration or the root license, run `python3 scripts/refresh_marketplace.py` to refresh the files for direct Claude Code installs.
 

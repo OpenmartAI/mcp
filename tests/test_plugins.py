@@ -88,6 +88,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual({p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()},
                          {"plugin.json", "mcp.json"})
         manifest = read_json(folder / "plugin.json")
+        # Perplexity rejects a name with capital letters and shows the name as the plugin's title.
         self.assertEqual(manifest["name"], "openmart")
         self.assertLessEqual(len(manifest["description"]), 1024)
         # Perplexity registers its own OAuth client, so there is no client ID. It adds no
