@@ -81,3 +81,19 @@ class PluginTests(unittest.TestCase):
         auth = self.server("mcp.json")["extensions"]["com.openai"]["auth"]
         self.assertEqual(auth["client"]["clientId"], "ed532250-a363-4767-862f-4c2a383c4252")
         self.assertEqual(auth["baseScopes"], ["openid"])
+
+    def test_perplexity(self):
+        # Perplexity imports this folder from GitHub as it is. Nothing is assembled first.
+        folder = ROOT / "plugins/perplexity"
+        self.assertEqual({p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()},
+                         {"plugin.json", "mcp.json"})
+        manifest = read_json(folder / "plugin.json")
+        # Perplexity rejects a name with capital letters and shows the name as the plugin's title.
+        self.assertEqual(manifest["name"], "openmart")
+        self.assertLessEqual(len(manifest["description"]), 1024)
+        # Perplexity registers its own OAuth client, so there is no client ID. It adds no
+        # connector, without a visible warning, when $schema names Agent Plugins 1.1.0.
+        self.assertEqual(read_json(folder / "mcp.json"), {
+            "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+            "mcpServers": {"openmart": {"type": "streamable-http", "url": "https://api.openmart.ai/mcp"}},
+        })
